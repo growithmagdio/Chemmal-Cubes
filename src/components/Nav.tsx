@@ -29,7 +29,7 @@ export default function Nav() {
   return (
     <>
       <header className={`nav ${solid || open ? 'is-solid' : ''}`}>
-        <a href="#home" className="brand" onClick={open ? pick('home') : go('home')} aria-label="Chemmaal Cubes, home"><Logo className="h-8 w-auto" /><span>CHEMMAAL CUBES</span></a>
+        <a href="#home" className="brand" onClick={open ? pick('home') : go('home')} aria-label="Chemmal Cubes, home"><Logo className="h-8 w-auto" /><span>CHEMMAL CUBES</span></a>
         <nav aria-label="Main" className="links">
           {NAV.map(([n, id]) => <a key={id} href={'#' + id} onClick={go(id)} aria-current={active === id ? 'true' : undefined}>{n}</a>)}
         </nav>
@@ -46,7 +46,7 @@ export default function Nav() {
             </nav>
             <div className="menu-foot">
               <a href={mail('Enquiry')}>{SITE.email}</a>
-              <a href={wa('Hello Chemmaal Cubes, I would like to know more.')} target="_blank" rel="noopener">WhatsApp</a>
+              <a href={wa('Hello Chemmal Cubes, I would like to know more.')} target="_blank" rel="noopener">WhatsApp</a>
             </div>
           </m.div>
         )}

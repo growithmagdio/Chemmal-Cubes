@@ -2,9 +2,9 @@
    Everything you are likely to edit lives in this file.
 ------------------------------------------------------------------- */
 export const SITE = {
-  name: 'Chemmaal Cubes',
+  name: 'Chemmal Cubes',
   email: 'chemmalcubes@gmail.com',
-  instagram: 'chemmaal_cubes',            // printed on the business card as "Chemmal_cubes": confirm the live handle
+  instagram: 'chemmal_cubes',
   website: 'www.chemmalcubes.com',
   address: 'Old Pallavaram, Chennai 600117',
   /** WhatsApp number, country code first, digits only, e.g. '919876543210'.
@@ -39,7 +39,7 @@ export const ESTATE = [
   { img: 'office', name: 'Commercial buildings', text: 'Offices, showrooms and whole buildings, for owners who will occupy them and for owners who will let them.', topic: 'Commercial property' },
 ]
 
-/* SAMPLE CONTENT: concept visuals, not completed Chemmaal Cubes projects.
+/* SAMPLE CONTENT: concept visuals, not completed Chemmal Cubes projects.
    Replace each entry and its image when real photographs are ready. */
 export type Project = { slug: string; img: string; more: string[]; title: string; category: string; place: string; short: string; long: string; facts: [string, string][] }
 export const PROJECTS: Project[] = [

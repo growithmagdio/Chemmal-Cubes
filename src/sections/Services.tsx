@@ -1,8 +1,9 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { SERVICES } from '../lib/site'
-import { reduced } from '../lib/motion'
+import { asset, isMobile, reduced } from '../lib/motion'
 import { Head, Pic, go } from '../components/ui'
-const Cubes3D = lazy(() => import('../components/Cubes3D'))
+const get3D = () => import('../components/Cubes3D')
+const Cubes3D = lazy(get3D)
 
 const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false } })()
 class Safe extends Component<{ children: ReactNode; fallback: ReactNode }, { bad: boolean }> {
@@ -14,20 +15,21 @@ export default function Services() {
   const [active, setActive] = useState(3), [near, setNear] = useState(false), [live, setLive] = useState(false)
   const box = useRef<HTMLDivElement>(null), touched = useRef(false)
   useEffect(() => {
-    const a = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '80% 0px' })
+    const a = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: isMobile ? '35% 0px' : '80% 0px' })
     const b = new IntersectionObserver(([e]) => setLive(e.isIntersecting))
+    const pre = isMobile ? 0 : setTimeout(() => { void get3D() }, 4500)
     a.observe(box.current!); b.observe(box.current!)
     // until someone interacts, the model presents its own cubes in turn
     const t = reduced ? 0 : setInterval(() => { if (!touched.current && !document.hidden) setActive(i => (i + 1) % SERVICES.length) }, 3400)
-    return () => { a.disconnect(); b.disconnect(); clearInterval(t) }
+    return () => { a.disconnect(); b.disconnect(); clearInterval(t); clearTimeout(pre) }
   }, [])
   const pick = (i: number) => { touched.current = true; setActive(i) }
   const still = <Pic name="villaday" alt="A villa made of four stacked cubes" className="h-full w-full object-cover" />
   return (
     <section id="services" className="services wrap">
-      <div className="svc-head"><Head lines={['Six services,', 'one structure']} /><p>Each cube is something we do. Take one, or build with all of them. Drag the model to turn it.</p></div>
+      <div className="svc-head"><Head lines={['Six services,', 'one structure']} /><p>Each cube is something we do. Take one, or build with all of them.{isMobile ? '' : ' Drag the model to turn it.'}</p></div>
       <div className="svc-grid">
-        <div ref={box} className="svc-3d">{webgl ? <Safe fallback={still}>{near && <Suspense fallback={null}><Cubes3D active={active} pick={pick} live={live} /></Suspense>}</Safe> : still}</div>
+        <div ref={box} className="svc-3d">{isMobile ? <div className="svc-pics" role="img" aria-label="Six stacked cubes, one for each service">{SERVICES.map((s, i) => (near || i === active) && <img key={s.name} src={asset(`img/cube-${i}.webp`)} alt="" width={1066} height={794} loading="lazy" decoding="async" className={i === active ? 'on' : ''} />)}</div> : webgl ? <Safe fallback={still}>{near && <Suspense fallback={null}><Cubes3D active={active} pick={pick} live={live} /></Suspense>}</Safe> : still}</div>
         <ul className="svc-list">
           {SERVICES.map((s, i) => (
             <li key={s.name}><a href={'#' + s.id} className={active === i ? 'on' : ''} onClick={go(s.id)} onPointerEnter={e => e.pointerType === 'mouse' && pick(i)} onFocus={() => pick(i)}><strong>{s.name}</strong><span>{s.text}</span></a></li>

@@ -16,7 +16,7 @@ const KINDS = ['Residential villa', 'Apartment', 'Commercial property', 'Office 
 const BUDGET = ['Not sure yet', 'Rent: under ₹25,000 a month', 'Rent: ₹25,000 or more a month', 'Under ₹25 lakh', '₹25 lakh to ₹75 lakh', '₹75 lakh to ₹1.5 crore', 'Above ₹1.5 crore']
 const blank = { name: '', phone: '', email: '', need: NEEDS[0], kind: KINDS[0], area: '', budget: BUDGET[0], note: '' }
 type F = typeof blank
-const KEY = 'chemmaal-enquiry'
+const KEY = 'chemmal-enquiry'
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null), out = useRef<HTMLDivElement>(null)
@@ -57,7 +57,7 @@ export default function Contact() {
     const L = [`Name: ${f.name}`, f.phone && `Phone: ${f.phone}`, f.email && `Email: ${f.email}`]
     if (tab === 'property') L.push(`I want to: ${f.need}`, `Property: ${f.kind}`, f.area && `Area: ${f.area}`, `Budget: ${f.budget}`)
     if (f.note.trim()) L.push((tab === 'property' ? 'Notes: ' : '\n') + f.note.trim())
-    setMsg((tab === 'property' ? 'Property enquiry' : 'Message') + ' for Chemmaal Cubes\n\n' + L.filter(Boolean).join('\n'))
+    setMsg((tab === 'property' ? 'Property enquiry' : 'Message') + ' for Chemmal Cubes\n\n' + L.filter(Boolean).join('\n'))
   }
   const copy = async () => { try { await navigator.clipboard.writeText(msg); setCopied('Copied') } catch { setCopied('Select the text above to copy it') } }
   const field = (k: keyof F, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
@@ -78,7 +78,7 @@ export default function Contact() {
           <p>Tell us a little and we will reply with next steps.</p>
           <ul>
             <li><span>Email</span><a href={mail('Enquiry from the website')}>{SITE.email}</a></li>
-            <li><span>WhatsApp</span><a href={wa('Hello Chemmaal Cubes, I would like to know more.')} target="_blank" rel="noopener">Start a chat</a></li>
+            <li><span>WhatsApp</span><a href={wa('Hello Chemmal Cubes, I would like to know more.')} target="_blank" rel="noopener">Start a chat</a></li>
             <li><span>Instagram</span><a href={`https://www.instagram.com/${SITE.instagram}/`} target="_blank" rel="noopener">@{SITE.instagram}</a></li>
             <li><span>Visit</span><a href={maps} target="_blank" rel="noopener">{SITE.address}</a></li>
           </ul>
@@ -103,7 +103,7 @@ export default function Contact() {
         </form>
       </div>
       <footer className="wrap foot">
-        <a href="#home" onClick={go('home')} className="brand"><Logo className="h-9 w-auto" /><span>CHEMMAAL CUBES</span></a>
+        <a href="#home" onClick={go('home')} className="brand"><Logo className="h-9 w-auto" /><span>CHEMMAL CUBES</span></a>
         <p>{SITE.address}<br />{SITE.website}</p>
         <p>All building and room images on this site are concept visuals.<br /><a href="./credits.txt" target="_blank" rel="noopener">3D model credits</a></p>
       </footer>

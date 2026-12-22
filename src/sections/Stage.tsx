@@ -2,17 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { asset, gsap, isMobile, reduced, ScrollTrigger } from '../lib/motion'
 import { bindCanvas, loadFrames, saver } from '../lib/frames'
 import { VIDEO } from '../lib/site'
-import { Btn, Logo } from '../components/ui'
+import { Btn } from '../components/ui'
 import Particles from '../components/Particles'
 
 /* Sections 1 and 2 share one shot: the cubes assemble into the villa (video),
    then scrolling flies the camera over the pool, through the glass and inside. */
 export default function Stage() {
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), vid = useRef<HTMLVideoElement>(null)
+  const filmed = useRef(false)
   const [phase, setPhase] = useState<'load' | 'intro' | 'live'>('load')
 
-  // The page opens as soon as the first frame is in. The opening film plays only
-  // if it is ready within 2.5 s, so a slow phone is never kept waiting.
+  // The first screen is already on show (the film's opening picture). The film plays
+  // from that same picture if it arrives within 5 s; otherwise the finished villa fades in.
   useEffect(() => {
     let dead = false, first = false, film = false
     const v = vid.current!, wantsFilm = !reduced && !saver() && scrollY < innerHeight * .3
@@ -23,9 +24,9 @@ export default function Stage() {
       v.addEventListener('canplaythrough', onFilm, { once: true }); v.addEventListener('error', () => first && go('live'), { once: true })
       v.src = asset('video/' + VIDEO[isMobile ? 'introMobile' : 'intro']); v.load()
     }
-    const t = setTimeout(() => first && go('live'), 2500)
-    loadFrames(() => { first = true; if (!wantsFilm || performance.now() > 4000) go('live'); else check() })
-    const late = setTimeout(() => go('live'), 6000)
+    const t = setTimeout(() => first && !film && go('live'), 5000)
+    loadFrames(() => { first = true; if (!wantsFilm || performance.now() > 9000) go('live'); else check() })
+    const late = setTimeout(() => go('live'), 9000)
     return () => { dead = true; clearTimeout(t); clearTimeout(late); v.removeEventListener('canplaythrough', onFilm) }
   }, [])
 
@@ -33,24 +34,12 @@ export default function Stage() {
     if (phase !== 'intro') return
     const v = vid.current!, end = () => setPhase('live')
     v.addEventListener('ended', end); v.addEventListener('error', end)
+    filmed.current = true
     v.play().catch(end)
     const safety = setTimeout(end, 7000)
     const skip = () => scrollY > 30 && end()
     addEventListener('scroll', skip, { passive: true })
     return () => { clearTimeout(safety); v.removeEventListener('ended', end); v.removeEventListener('error', end); removeEventListener('scroll', skip) }
-  }, [phase])
-
-  // headline arrives as the last cube lands
-  useEffect(() => {
-    if (phase === 'load' || reduced) return
-    const d = phase === 'intro' ? 1.5 : 0
-    const tw = gsap.context(() => {
-      if (root.current!.dataset.in) return
-      root.current!.dataset.in = '1'
-      gsap.fromTo('.hero-t .ln > span', { yPercent: 112 }, { yPercent: 0, duration: 1.5, ease: 'power4.out', stagger: .14, delay: d })
-      gsap.fromTo('.hero-side > *', { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', stagger: .1, delay: d + .5 })
-    })
-    return () => { void tw }
   }, [phase])
 
   // scroll: camera path
@@ -80,8 +69,9 @@ export default function Stage() {
     <div ref={root} className={`stage ${reduced ? 'stage-still' : ''}`} id="home">
       <div className="stage-pin">
         <canvas ref={cv} className="stage-cv" role="img" aria-label="A villa of four stacked cubes beside a pool at dusk" />
+        <picture className={`poster ${phase === 'live' ? 'is-off' : ''} ${filmed.current ? 'is-cut' : ''}`}><source media="(max-width: 820px), (max-aspect-ratio: 4/5)" srcSet={asset('img/poster-m.webp')} /><img className="stage-cv" src={asset('img/poster.webp')} alt="" /></picture>
         <video ref={vid} className={`stage-cv transition-opacity duration-500 ${phase === 'intro' ? '' : 'opacity-0'}`} muted playsInline preload="none" aria-hidden="true" />
-        <Particles />
+        {!isMobile && <Particles />}
         <div className="scrim-b fill" /><div className="scrim-r fill" />
         <section className="hero-copy wrap" aria-label="Introduction">
           <h1 className="hero-t"><span className="ln"><span>BUILDING SPACES. </span></span><span className="ln"><span>CREATING EXPERIENCES.</span></span></h1>
@@ -90,14 +80,11 @@ export default function Stage() {
             <div className="flex flex-wrap gap-3"><Btn to="projects" solid>Explore Our Projects</Btn><Btn to="services">Discover Our Services</Btn></div>
           </div>
         </section>
-        <section className="about wrap" aria-label="About Chemmaal Cubes">
+        <section className="about wrap" aria-label="About Chemmal Cubes">
           <h2><span className="ln"><span>More Than Spaces. </span></span><span className="ln"><span>We Create Possibilities.</span></span></h2>
           <p>We are a property, interiors and renovation company in Old Pallavaram, Chennai. One team can find the building, shape the rooms inside it and bring an old one back to life, so the idea you start with is the one you move into.</p>
         </section>
         <div className="cue" aria-hidden="true"><i /><span>Scroll to step inside</span></div>
-        <div className={`loader ${phase === 'load' ? '' : 'is-done'}`} role="status" aria-label="Loading">
-          <Logo className="loader-logo" /><div className="loader-bar"><i /></div>
-        </div>
       </div>
       <span id="about" className="about-anchor" />
     </div>

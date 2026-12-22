@@ -1,7 +1,5 @@
 import { createRoot } from 'react-dom/client'
 import { useEffect } from 'react'
-import '@fontsource/tenor-sans/latin-400.css'
-import '@fontsource-variable/hanken-grotesk/index.css'
 import { LazyMotion } from 'motion/react'
 import './styles.css'
 import { ScrollTrigger, goTo, startScroll } from './lib/motion'
@@ -29,7 +27,7 @@ function App() {
       <a href="#services" className="skip">Skip to content</a>
       <Nav />
       <main><Stage /><Services /><Estate /><Rentals /><Interiors /><Renovation /><Projects /><Why /><Contact /></main>
-      <a className="wa" href={wa('Hello Chemmaal Cubes, I would like to know more.')} target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
+      <a className="wa" href={wa('Hello Chemmal Cubes, I would like to know more.')} target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.4A8.4 8.4 0 1 1 8 19.3Z" /></svg><span>WhatsApp</span></a>
     </LazyMotion>
   )

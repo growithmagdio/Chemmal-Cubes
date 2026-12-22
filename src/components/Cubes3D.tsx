@@ -65,17 +65,17 @@ function Cube({ i, active, pick }: { i: number; active: number; pick: (i: number
     </group>
   )
 }
-function Model({ active, pick, drag }: { active: number; pick: (i: number) => void; drag: React.RefObject<{ v: number; x: number }> }) {
+function Model({ active, pick, drag, still }: { still?: boolean; active: number; pick: (i: number) => void; drag: React.RefObject<{ v: number; x: number }> }) {
   const g = useRef<THREE.Group>(null), t = useRef(0)
   useFrame((_, dt) => {
     t.current += dt
     drag.current.v *= Math.pow(.04, dt); drag.current.x += drag.current.v * dt
-    g.current!.rotation.y = -.42 + Math.sin(t.current * .22) * .42 + drag.current.x
+    g.current!.rotation.y = still ? -.32 : -.42 + (still ? 0 : Math.sin(t.current * .22) * .42 + drag.current.x)
   })
   return <group ref={g} position={[0, -1.75, 0]}>{CUBES.map((_, i) => <Cube key={i} i={i} active={active} pick={pick} />)}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.005, 0]} receiveShadow><circleGeometry args={[3.7, 96]} /><meshStandardMaterial color="#1d1a18" roughness={.42} metalness={.15} /></mesh></group>
 }
-export default function Cubes3D({ active, pick, live }: { active: number; pick: (i: number) => void; live: boolean }) {
+export default function Cubes3D({ active, pick, live, still }: { still?: boolean; active: number; pick: (i: number) => void; live: boolean }) {
   const drag = useRef({ v: 0, x: 0 }), last = useRef<number | null>(null)
   const cam = useMemo(() => ({ position: [0, 3.1, 12.4] as V3, fov: 33 }), [])
   return (
@@ -86,7 +86,7 @@ export default function Cubes3D({ active, pick, live }: { active: number; pick: 
       <Env />
       <directionalLight position={[5, 8, 6]} intensity={2.1} color="#ffe2bf" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-.0004} shadow-normalBias={.02}><orthographicCamera attach="shadow-camera" args={[-6, 6, 6, -6, 1, 24]} /></directionalLight>
       <directionalLight position={[-7, 3, -4]} intensity={1.1} color="#8ea2c8" />
-      <Model active={active} pick={pick} drag={drag} />
+      <Model still={still} active={active} pick={pick} drag={drag} />
     </Canvas>
   )
 }

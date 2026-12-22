@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { PROJECTS, type Project } from '../lib/site'
-import { gsap, lockScroll } from '../lib/motion'
+import { gsap, isMobile, lockScroll } from '../lib/motion'
 import { useScene } from '../lib/hooks'
 import { Btn, Head, Pic, tilt } from '../components/ui'
 import { enquire } from './Contact'
@@ -34,7 +34,7 @@ function Detail({ p, close, step }: { p: Project; close: () => void; step: (n: n
         <div className="wrap pj-info">
           <div><h2>{p.title}</h2><p className="pj-meta">{p.category}, {p.place}</p></div>
           <div><p className="pj-long">{p.long}</p><dl>{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-            <p className="note">This is a concept visual made for this website. It is not a completed Chemmaal Cubes project.</p></div>
+            <p className="note">This is a concept visual made for this website. It is not a completed Chemmal Cubes project.</p></div>
         </div>
         <div className="wrap pj-more">{p.more.map(k => <Pic key={k} name={k} alt={p.title + ', another view'} />)}</div>
         <div className="wrap pj-foot"><Btn solid onClick={() => { close(); setTimeout(() => enquire({ need: p.category === 'Interior design' ? 'Interior design' : p.category === 'Home renovation' ? 'Renovate a home' : 'Buy a property', note: `I like the look of "${p.title}". ` }), 60) }}>Build something like this</Btn><div className="flex gap-3"><Btn onClick={() => step(-1)}>Previous</Btn><Btn onClick={() => step(1)}>Next project</Btn></div></div>
@@ -45,6 +45,7 @@ function Detail({ p, close, step }: { p: Project; close: () => void; step: (n: n
 export default function Projects() {
   const [i, setI] = useState<number | null>(null)
   const ref = useScene(root => {
+    if (isMobile) return
     gsap.utils.toArray<HTMLElement>('.pj', root).forEach(el => {
       gsap.fromTo(el.querySelector('.pj-pic'), { clipPath: 'inset(16% 9% 16% 9%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 84%' } })
     })
@@ -52,7 +53,7 @@ export default function Projects() {
   const step = (n: number) => setI(c => c === null ? c : (c + n + PROJECTS.length) % PROJECTS.length)
   return (
     <section id="projects" ref={ref} className="projects wrap">
-      <div className="pj-head"><Head lines={['Featured projects']} /><p>These six are sample projects: concept visuals that show the kind of work we do, not completed Chemmaal Cubes buildings.</p></div>
+      <div className="pj-head"><Head lines={['Featured projects']} /><p>These six are sample projects: concept visuals that show the kind of work we do, not completed Chemmal Cubes buildings.</p></div>
       <div className="pj-grid">
         {PROJECTS.map((p, k) => (
           <button type="button" className="pj" key={p.slug} onClick={() => setI(k)} {...tilt()}>
@@ -62,6 +63,7 @@ export default function Projects() {
           </button>
         ))}
       </div>
+      <p className="pj-hint">Swipe to see all six</p>
       <AnimatePresence>{i !== null && <Detail p={PROJECTS[i]} close={() => setI(null)} step={step} />}</AnimatePresence>
     </section>
   )

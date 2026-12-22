@@ -2,20 +2,25 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<title>Chemmaal Cubes</title>
-<meta name="claude:search" content="Cinematic scroll-driven website for Chemmaal Cubes, a real estate, rentals, interior design and renovation company in Old Pallavaram, Chennai. Visitors scroll through a 3D villa made of stacked cubes, compare a room before and after renovation, browse sample projects and send an enquiry. Dark charcoal with champagne gold. Also: property website, architecture portfolio, 3D landing page.">
+<title>Chemmal Cubes</title>
+<meta name="claude:search" content="Cinematic scroll-driven website for Chemmal Cubes, a real estate, rentals, interior design and renovation company in Old Pallavaram, Chennai. Visitors scroll through a 3D villa made of stacked cubes, compare a room before and after renovation, browse sample projects and send an enquiry. Dark charcoal with champagne gold. Also: property website, architecture portfolio, 3D landing page.">
 <meta name="description" content="Property sales, rentals, interior design and renovation in Old Pallavaram, Chennai. From finding your dream property to transforming your living spaces.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12100f">
-<meta property="og:title" content="Chemmaal Cubes: Building spaces. Creating experiences.">
+<meta property="og:title" content="Chemmal Cubes: Building spaces. Creating experiences.">
 <meta property="og:type" content="website">
-<link rel="preload" as="image" type="image/webp" href="./seq/d000.webp" media="(min-width: 821px) and (min-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="./seq/m000.webp" media="(max-width: 820px), (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="./img/poster.webp" media="(min-width: 821px) and (min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="./img/poster-m.webp" media="(max-width: 820px), (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/tenor.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/hanken.woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
-<style>html{background:#12100f;color:#f3ede3}#boot{position:fixed;inset:0;display:grid;place-items:center;background:#12100f;font:400 1.1rem/1.4 Georgia,serif}</style>
+<style>html{background:#12100f;color:#f3ede3}</style>
 </head>
 <body>
-<div id="root"><div id="boot">Chemmaal Cubes</div></div>
+<div id="root"><!-- the first screen, painted before any script runs; React draws the same thing over it -->
+<div class="stage-pin"><picture><source media="(max-width: 820px), (max-aspect-ratio: 4/5)" srcset="./img/poster-m.webp"><img class="stage-cv" src="./img/poster.webp" alt="Three cubes floating above a villa at dusk" fetchpriority="high"></picture><div class="scrim-b fill"></div>
+<header class="nav"><span class="brand"><img src="./logo.svg" alt="" class="h-8 w-auto"><span>CHEMMAL CUBES</span></span></header>
+<section class="hero-copy wrap"><h1 class="hero-t"><span class="ln"><span>BUILDING SPACES. </span></span><span class="ln"><span>CREATING EXPERIENCES.</span></span></h1><div class="hero-side"><p>From finding your dream property to transforming your living spaces, we create places that inspire.</p></div></section></div></div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
