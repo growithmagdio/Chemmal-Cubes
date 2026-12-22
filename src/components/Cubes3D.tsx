@@ -59,7 +59,7 @@ function Cube({ i, active, pick }: { i: number; active: number; pick: (i: number
       <mesh position={[-w * .16, t + .13, -d * .12]} castShadow><boxGeometry args={[w * .36, .17, .34]} /><meshStandardMaterial color="#e4dccf" roughness={.95} /></mesh>
       <mesh position={[-w * .16, t + .27, -d * .12 - .14]} castShadow><boxGeometry args={[w * .36, .2, .08]} /><meshStandardMaterial color="#e4dccf" roughness={.95} /></mesh>
       <mesh position={[w * .24, t + .16, -d * .1]} castShadow><cylinderGeometry args={[.16, .1, .3, 24]} /><meshStandardMaterial color="#b98549" metalness={1} roughness={.3} /></mesh>
-      <mesh position={[0, h / 2, d / 2 - .34]}><boxGeometry args={[w - 2 * t, h - 2 * t, .012]} /><meshPhysicalMaterial color="#dfe9ee" transparent opacity={.13} roughness={.03} metalness={0} envMapIntensity={2.2} /></mesh>
+      <mesh position={[0, h / 2, d / 2 - .34]}><boxGeometry args={[w - 2 * t, h - 2 * t, .012]} /><meshStandardMaterial color="#dfe9ee" transparent opacity={.13} roughness={.03} metalness={0} envMapIntensity={2.2} /></mesh>
       {Array.from({ length: n + 1 }, (_, k) => <mesh key={k} position={[-w / 2 + t + (w - 2 * t) * k / n, h / 2, d / 2 - .34]}><boxGeometry args={[.016, h - 2 * t, .035]} /><meshStandardMaterial color="#15120f" roughness={.4} /></mesh>)}
       {!isMobile && <pointLight ref={lamp} position={[0, h * .72, 0]} color="#ffbd7a" intensity={.9} distance={3} decay={2} />}
     </group>
@@ -79,7 +79,7 @@ export default function Cubes3D({ active, pick, live }: { active: number; pick: 
   const drag = useRef({ v: 0, x: 0 }), last = useRef<number | null>(null)
   const cam = useMemo(() => ({ position: [0, 3.1, 12.4] as V3, fov: 33 }), [])
   return (
-    <Canvas shadows={isMobile ? false : 'percentage'} dpr={[1, isMobile ? 1.5 : 1.75]} frameloop={live ? 'always' : 'never'} camera={cam} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} style={{ touchAction: 'pan-y' }}
+    <Canvas shadows={isMobile ? false : 'percentage'} dpr={[1, isMobile ? 1.4 : 1.75]} frameloop={live ? 'always' : 'never'} camera={cam} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} style={{ touchAction: 'pan-y' }}
       onCreated={({ camera }) => camera.lookAt(0, .05, 0)}
       onPointerDown={e => { last.current = e.clientX }} onPointerUp={() => { last.current = null }} onPointerLeave={() => { last.current = null }}
       onPointerMove={e => { if (last.current === null) return; const dx = e.clientX - last.current; last.current = e.clientX; drag.current.x += dx * .006; drag.current.v = dx * .12 }}>

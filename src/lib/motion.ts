@@ -10,7 +10,8 @@ export const asset = (p: string) => new URL(p, document.baseURI).href
 
 let lenis: Lenis | null = null
 export function startScroll() {
-  if (reduced || lenis) return
+  // phones and tablets keep their own native scrolling, which is already smooth
+  if (reduced || lenis || matchMedia('(pointer: coarse)').matches) return
   lenis = new Lenis({ lerp: 0.1, smoothWheel: true })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add(t => lenis?.raf(t * 1000))
@@ -25,7 +26,7 @@ export function goTo(id: string) {
   if (!el) return
   const y = id === 'home' ? 0 : el.getBoundingClientRect().top + scrollY + (reduced ? 0 : Number(el.dataset.land || 0) * innerHeight)
   if (lenis) lenis.scrollTo(y, { duration: 1.8, force: true, easing: t => 1 - Math.pow(1 - t, 4) })
-  else scrollTo({ top: y })
+  else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' })
   if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
   el.focus({ preventScroll: true })
 }

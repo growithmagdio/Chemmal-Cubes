@@ -1,4 +1,4 @@
-import { gsap } from '../lib/motion'
+import { gsap, isMobile } from '../lib/motion'
 import { useScene } from '../lib/hooks'
 import { Btn, Clip, Head, Pic } from '../components/ui'
 import { enquire } from './Contact'
@@ -9,10 +9,10 @@ export default function Interiors() {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.in-stage', start: 'top top', end: 'bottom bottom', scrub: .6 } })
     // fly through the stem of the second "I"
     const t = root.querySelector<SVGTextElement>('.in-mask text')!, z = { s: 1 }
-    let cx = 800, cy = 432
+    let cx = isMobile ? 235 : 800, cy = isMobile ? 429 : 432
     const aim = () => { try { const b = t.getExtentOfChar(5); cx = b.x + b.width / 2 } catch { /* keep centre */ } }
     document.fonts?.ready.then(aim)
-    tl.to(z, { s: 95, duration: 1.9, ease: 'expo.in', onUpdate: () => t.setAttribute('transform', `translate(${cx} ${cy}) scale(${z.s}) translate(${-cx} ${-cy})`) }, .15)
+    tl.to(z, { s: isMobile ? 190 : 95, duration: 1.9, ease: 'expo.in', onUpdate: () => t.setAttribute('transform', `translate(${cx} ${cy}) scale(${z.s}) translate(${-cx} ${-cy})`) }, .15)
       .to('.in-mask', { autoAlpha: 0, duration: .12 }, 1.95)
       .fromTo('.in-room video', { scale: 1.16 }, { scale: 1, duration: 3 }, 0)
       .fromTo('.in-cap', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, 2.15)
@@ -28,7 +28,7 @@ export default function Interiors() {
         <div className="in-pin">
           <div className="in-room fill"><Clip slot="penthouse" poster="penthouse" alt="A double-height living room with a marble wall and evening skyline, concept visual" /></div>
           <div className="in-mask fill" aria-hidden="true">
-            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="wm"><rect x="-400" y="-400" width="2400" height="1700" fill="#fff" /><text x="800" y="500" textAnchor="middle" fontSize="196" textLength="1180" fill="#000">INTERIORS</text></mask></defs><rect x="-400" y="-400" width="2400" height="1700" fill="#12100f" mask="url(#wm)" /></svg>
+            <svg viewBox={isMobile ? '0 0 440 900' : '0 0 1600 900'} preserveAspectRatio="xMidYMid slice"><defs><mask id="wm"><rect x="-400" y="-400" width="2400" height="1700" fill="#fff" /><text x={isMobile ? 220 : 800} y={isMobile ? 450 : 500} textAnchor="middle" fontSize={isMobile ? 62 : 196} textLength={isMobile ? 368 : 1180} fill="#000">INTERIORS</text></mask></defs><rect x="-400" y="-400" width="2400" height="1700" fill="#12100f" mask="url(#wm)" /></svg>
           </div>
           <div className="wrap in-cap"><h2>Interiors That Reflect Your Lifestyle.</h2></div>
         </div>

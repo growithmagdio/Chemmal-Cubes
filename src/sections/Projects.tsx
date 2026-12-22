@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { PROJECTS, type Project } from '../lib/site'
 import { gsap, lockScroll } from '../lib/motion'
 import { useScene } from '../lib/hooks'
@@ -25,20 +26,20 @@ function Detail({ p, close, step }: { p: Project; close: () => void; step: (n: n
     return () => { removeEventListener('keydown', key); lockScroll(false); back?.focus({ preventScroll: true }) }
   }, [p.slug])
   return (
-    <motion.div className="pj-dlg" role="dialog" aria-modal="true" aria-label={p.title} data-lenis-prevent ref={ref} tabIndex={-1}
+    <m.div className="pj-dlg" role="dialog" aria-modal="true" aria-label={p.title} data-lenis-prevent ref={ref} tabIndex={-1}
       initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: .8, ease: [.76, 0, .24, 1] }}>
       <div className="pj-bar"><span>Sample project</span><button type="button" onClick={close}>Close</button></div>
-      <motion.div key={p.slug} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6 }}>
+      <m.div key={p.slug} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6 }}>
         <div className="pj-big"><Pic name={p.img} alt={p.title + ', concept visual'} eager /></div>
         <div className="wrap pj-info">
           <div><h2>{p.title}</h2><p className="pj-meta">{p.category}, {p.place}</p></div>
           <div><p className="pj-long">{p.long}</p><dl>{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <p className="note">This is a concept visual made for this website. It is not a completed Chemmaal Cubes project.</p></div>
         </div>
-        <div className="wrap pj-more">{p.more.map(m => <Pic key={m} name={m} alt={p.title + ', another view'} />)}</div>
+        <div className="wrap pj-more">{p.more.map(k => <Pic key={k} name={k} alt={p.title + ', another view'} />)}</div>
         <div className="wrap pj-foot"><Btn solid onClick={() => { close(); setTimeout(() => enquire({ need: p.category === 'Interior design' ? 'Interior design' : p.category === 'Home renovation' ? 'Renovate a home' : 'Buy a property', note: `I like the look of "${p.title}". ` }), 60) }}>Build something like this</Btn><div className="flex gap-3"><Btn onClick={() => step(-1)}>Previous</Btn><Btn onClick={() => step(1)}>Next project</Btn></div></div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   )
 }
 export default function Projects() {

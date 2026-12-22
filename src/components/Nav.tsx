@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { NAV, SITE, mail, wa } from '../lib/site'
 import { goTo, lockScroll } from '../lib/motion'
 import { Logo, go } from './ui'
@@ -37,17 +38,17 @@ export default function Nav() {
       </header>
       <AnimatePresence>
         {open && (
-          <motion.div id="menu" className="menu" data-lenis-prevent initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: .7, ease: [.76, 0, .24, 1] }}>
+          <m.div id="menu" className="menu" data-lenis-prevent initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: .7, ease: [.76, 0, .24, 1] }}>
             <nav aria-label="Mobile">
               {NAV.map(([n, id], i) => (
-                <motion.a key={id} href={'#' + id} onClick={pick(id)} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .25 + i * .05, duration: .6, ease: [.2, .8, .2, 1] }}>{n}</motion.a>
+                <m.a key={id} href={'#' + id} onClick={pick(id)} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .25 + i * .05, duration: .6, ease: [.2, .8, .2, 1] }}>{n}</m.a>
               ))}
             </nav>
             <div className="menu-foot">
               <a href={mail('Enquiry')}>{SITE.email}</a>
               <a href={wa('Hello Chemmaal Cubes, I would like to know more.')} target="_blank" rel="noopener">WhatsApp</a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset, gsap, isMobile, reduced, ScrollTrigger } from '../lib/motion'
-import { bindCanvas, loadFrames } from '../lib/frames'
+import { bindCanvas, loadFrames, saver } from '../lib/frames'
 import { VIDEO } from '../lib/site'
 import { Btn, Logo } from '../components/ui'
 import Particles from '../components/Particles'
@@ -9,25 +9,29 @@ import Particles from '../components/Particles'
    then scrolling flies the camera over the pool, through the glass and inside. */
 export default function Stage() {
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), vid = useRef<HTMLVideoElement>(null)
-  const [loaded, setLoaded] = useState(0)
   const [phase, setPhase] = useState<'load' | 'intro' | 'live'>('load')
 
+  // The page opens as soon as the first frame is in. The opening film plays only
+  // if it is ready within 2.5 s, so a slow phone is never kept waiting.
   useEffect(() => {
-    let dead = false
-    loadFrames(p => {
-      if (dead) return
-      setLoaded(p)
-      if (p < 1) return
-      setPhase(cur => cur !== 'load' ? cur : (reduced || scrollY > innerHeight * .3) ? 'live' : 'intro')
-    })
-    return () => { dead = true }
+    let dead = false, first = false, film = false
+    const v = vid.current!, wantsFilm = !reduced && !saver() && scrollY < innerHeight * .3
+    const go = (p: 'intro' | 'live') => { if (!dead) setPhase(c => c === 'load' ? p : c) }
+    const check = () => { if (first && film) go('intro') }
+    const onFilm = () => { film = true; check() }
+    if (wantsFilm) {
+      v.addEventListener('canplaythrough', onFilm, { once: true }); v.addEventListener('error', () => first && go('live'), { once: true })
+      v.src = asset('video/' + VIDEO[isMobile ? 'introMobile' : 'intro']); v.load()
+    }
+    const t = setTimeout(() => first && go('live'), 2500)
+    loadFrames(() => { first = true; if (!wantsFilm || performance.now() > 4000) go('live'); else check() })
+    const late = setTimeout(() => go('live'), 6000)
+    return () => { dead = true; clearTimeout(t); clearTimeout(late); v.removeEventListener('canplaythrough', onFilm) }
   }, [])
 
-  // opening film
   useEffect(() => {
     if (phase !== 'intro') return
     const v = vid.current!, end = () => setPhase('live')
-    v.src = asset('video/' + VIDEO[isMobile ? 'introMobile' : 'intro'])
     v.addEventListener('ended', end); v.addEventListener('error', end)
     v.play().catch(end)
     const safety = setTimeout(end, 7000)
@@ -75,9 +79,8 @@ export default function Stage() {
   return (
     <div ref={root} className={`stage ${reduced ? 'stage-still' : ''}`} id="home">
       <div className="stage-pin">
-        <img className="stage-cv" src={asset('img/poolside-s.webp')} alt="" aria-hidden="true" />
         <canvas ref={cv} className="stage-cv" role="img" aria-label="A villa of four stacked cubes beside a pool at dusk" />
-        <video ref={vid} className={`stage-cv transition-opacity duration-500 ${phase === 'intro' ? '' : 'opacity-0'}`} muted playsInline preload="auto" aria-hidden="true" />
+        <video ref={vid} className={`stage-cv transition-opacity duration-500 ${phase === 'intro' ? '' : 'opacity-0'}`} muted playsInline preload="none" aria-hidden="true" />
         <Particles />
         <div className="scrim-b fill" /><div className="scrim-r fill" />
         <section className="hero-copy wrap" aria-label="Introduction">
@@ -93,7 +96,7 @@ export default function Stage() {
         </section>
         <div className="cue" aria-hidden="true"><i /><span>Scroll to step inside</span></div>
         <div className={`loader ${phase === 'load' ? '' : 'is-done'}`} role="status" aria-label="Loading">
-          <Logo className="loader-logo" /><div className="loader-bar"><i style={{ transform: `scaleX(${loaded})` }} /></div>
+          <Logo className="loader-logo" /><div className="loader-bar"><i /></div>
         </div>
       </div>
       <span id="about" className="about-anchor" />

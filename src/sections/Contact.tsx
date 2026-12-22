@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { SITE, mail, maps, wa } from '../lib/site'
-import { goTo, gsap, reduced } from '../lib/motion'
+import { goTo, gsap, isMobile, reduced } from '../lib/motion'
 import { bindCanvas } from '../lib/frames'
 import { Btn, Logo, go } from '../components/ui'
 
@@ -66,7 +67,7 @@ export default function Contact() {
     <div className="fd"><label htmlFor={'f-' + k}>{label}</label><select id={'f-' + k} name={k} value={f[k]} onChange={set(k)}>{opts.map(o => <option key={o}>{o}</option>)}</select></div>
   )
   return (
-    <section id="contact" data-land="1.5" ref={root} className="contact">
+    <section id="contact" data-land={isMobile ? 1 : 1.5} ref={root} className="contact">
       <div className="ct-run"><div className="ct-pin">
         <canvas ref={cv} className="fill h-full w-full" aria-hidden="true" /><div className="ct-shade fill" />
         <div className="wrap ct-title"><h2><span className="ln"><span>LET'S BUILD SOMETHING </span></span><span className="ln"><span>EXTRAORDINARY.</span></span></h2><div className="ct-cta"><Btn to="enquire" solid>Start Your Project</Btn></div></div>
@@ -84,7 +85,7 @@ export default function Contact() {
         </div>
         <form className="ct-form" onSubmit={submit} noValidate>
           <div className="tabs" role="group" aria-label="Type of message">
-            {([['property', 'Property enquiry'], ['contact', 'General message']] as const).map(([k, n]) => <button type="button" key={k} aria-pressed={tab === k} onClick={() => { setTab(k); setMsg(''); setErr({}) }}>{n}{tab === k && <motion.i layoutId="tab" />}</button>)}
+            {([['property', 'Property enquiry'], ['contact', 'General message']] as const).map(([k, n]) => <button type="button" key={k} aria-pressed={tab === k} onClick={() => { setTab(k); setMsg(''); setErr({}) }}>{n}</button>)}
           </div>
           <div className="fg">
             {field('name', 'Your name', { autoComplete: 'name' })}{field('phone', 'Phone', { type: 'tel', autoComplete: 'tel', inputMode: 'tel' })}
@@ -94,11 +95,11 @@ export default function Contact() {
           </div>
           <button type="submit" className="btn btn-solid"><span>{tab === 'property' ? 'Prepare my enquiry' : 'Prepare my message'}</span></button>
           <AnimatePresence>{msg && (
-            <motion.div ref={out} tabIndex={-1} className="ct-out" role="status" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+            <m.div ref={out} tabIndex={-1} className="ct-out" role="status" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
               <p><strong>Your message is ready. Choose how to send it.</strong></p><pre>{msg}</pre>
               <div className="flex flex-wrap gap-3"><Btn solid href={wa(msg)}>Send on WhatsApp</Btn><Btn href={mail(msg.split('\n')[0], msg)}>Send by email</Btn><Btn onClick={copy}>{copied || 'Copy text'}</Btn></div>
               <p className="note">If your email app does not open, copy the text and send it to {SITE.email}.</p>
-            </motion.div>)}</AnimatePresence>
+            </m.div>)}</AnimatePresence>
         </form>
       </div>
       <footer className="wrap foot">

@@ -7,12 +7,13 @@ export default function Particles() {
   useEffect(() => {
     const cv = ref.current!
     if (reduced) return
-    const cx = cv.getContext('2d')!, n = isMobile ? 26 : 60
-    let w = 0, h = 0, raf = 0, on = false
+    const cx = cv.getContext('2d')!, n = isMobile ? 14 : 60
+    let w = 0, h = 0, raf = 0, on = false, odd = false
     const P = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, s: Math.random() * 6.28 }))
     const size = () => { w = cv.width = cv.clientWidth; h = cv.height = cv.clientHeight }
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick)
+      if (isMobile && (odd = !odd)) return
       cx.clearRect(0, 0, w, h)
       for (const p of P) {
         p.y -= .00022 * p.z; p.x += Math.sin(t / 4200 + p.s) * .00012
