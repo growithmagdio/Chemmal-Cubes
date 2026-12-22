@@ -20,7 +20,7 @@ Upload the contents of `dist/` to any static host (Cloudflare Pages, Hostinger, 
 | Company details | `src/lib/site.ts` | email, phone, address, services |
 | Project photographs | `public/img/<name>.webp` (1536 px) and `<name>-s.webp` (768 px) | then edit `PROJECTS` in `src/lib/site.ts` |
 | Before and after | `public/img/before.webp`, `after.webp` (and `-s`) | take both from the same tripod position |
-| Brand videos | `public/video/` | names are set in `VIDEO`; prompts in `VIDEO-PROMPTS.md` |
+| Brand videos (or Higgsfield clips) | `public/video/` | names are set in `VIDEO`; prompts in `VIDEO-PROMPTS.md` |
 | Fly-through | `public/seq/d000-d096.webp`, mobile `m000-m048.webp` | from any video: `ffmpeg -i tour.mp4 -vf "fps=12,scale=1152:-1" d%03d.webp`, start at 000, then set `COUNT` in `src/lib/frames.ts` |
 | 3D model | `src/components/Cubes3D.tsx` | swap `<Model/>` for a `.glb` loaded with three's `GLTFLoader` |
 | Logo | `src/components/ui.tsx`, `public/logo.svg` | redrawn from the supplied image; replace with the original vector if you have it |

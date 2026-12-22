@@ -24,9 +24,12 @@ export const lockScroll = (on: boolean) => {
 export function goTo(id: string) {
   const el = document.getElementById(id)
   if (!el) return
-  const y = id === 'home' ? 0 : el.getBoundingClientRect().top + scrollY + (reduced ? 0 : Number(el.dataset.land || 0) * innerHeight)
+  const at = () => id === 'home' ? 0 : el.getBoundingClientRect().top + scrollY + (reduced ? 0 : Number(el.dataset.land || 0) * innerHeight)
+  const y = at()
   if (lenis) lenis.scrollTo(y, { duration: 1.8, force: true, easing: t => 1 - Math.pow(1 - t, 4) })
   else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' })
+  // anything that loaded on the way can move the target: settle exactly on it
+  if (!lenis) addEventListener('scrollend', () => { if (Math.abs(at() - scrollY) > 4) scrollTo({ top: at() }) }, { once: true })
   if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
   el.focus({ preventScroll: true })
 }
