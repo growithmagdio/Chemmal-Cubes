@@ -1,0 +1,44 @@
+import { gsap } from '../lib/motion'
+import { useScene } from '../lib/hooks'
+import { Btn, Clip, Head, Pic } from '../components/ui'
+import { enquire } from './Contact'
+
+/* The word itself is a window: the room shows through INTERIORS, then the letters open out. */
+export default function Interiors() {
+  const ref = useScene(root => {
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.in-stage', start: 'top top', end: 'bottom bottom', scrub: .6 } })
+    // fly through the stem of the second "I"
+    const t = root.querySelector<SVGTextElement>('.in-mask text')!, z = { s: 1 }
+    let cx = 800, cy = 432
+    const aim = () => { try { const b = t.getExtentOfChar(5); cx = b.x + b.width / 2 } catch { /* keep centre */ } }
+    document.fonts?.ready.then(aim)
+    tl.to(z, { s: 95, duration: 1.9, ease: 'expo.in', onUpdate: () => t.setAttribute('transform', `translate(${cx} ${cy}) scale(${z.s}) translate(${-cx} ${-cy})`) }, .15)
+      .to('.in-mask', { autoAlpha: 0, duration: .12 }, 1.95)
+      .fromTo('.in-room video', { scale: 1.16 }, { scale: 1, duration: 3 }, 0)
+      .fromTo('.in-cap', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, 2.15)
+      .to({}, { duration: .7 })
+    gsap.utils.toArray<HTMLElement>('.in-pic', root).forEach(el => {
+      gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: el.parentElement, start: 'top 75%' } })
+      gsap.fromTo(el.querySelector('img'), { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
+    })
+  })
+  return (
+    <section id="interiors" ref={ref} className="interiors">
+      <div className="in-stage">
+        <div className="in-pin">
+          <div className="in-room fill"><Clip slot="penthouse" poster="penthouse" alt="A double-height living room with a marble wall and evening skyline, concept visual" /></div>
+          <div className="in-mask fill" aria-hidden="true">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="wm"><rect x="-400" y="-400" width="2400" height="1700" fill="#fff" /><text x="800" y="500" textAnchor="middle" fontSize="196" textLength="1180" fill="#000">INTERIORS</text></mask></defs><rect x="-400" y="-400" width="2400" height="1700" fill="#12100f" mask="url(#wm)" /></svg>
+          </div>
+          <div className="wrap in-cap"><h2>Interiors That Reflect Your Lifestyle.</h2></div>
+        </div>
+      </div>
+      <div className="wrap in-grid">
+        <div className="in-a"><div className="in-pic"><Pic name="dining" alt="Dining table and marble island in afternoon light, concept visual" sizes="(max-width:820px) 100vw, 60vw" /></div></div>
+        <div className="in-txt"><h3>We start with how you live</h3><p>Who cooks, who works from home, where the shoes end up. The plan comes from those answers. Then we draw furniture, lighting and storage together, so nothing looks added later.</p><Btn solid onClick={() => enquire({ need: 'Interior design', kind: 'Whole home' })}>Plan my interior</Btn></div>
+        <div className="in-txt in-txt2"><h3>Materials you want to touch</h3><p>Gold-veined marble, oiled walnut, travertine, brushed brass, linen and leather. We build a board like this for every scheme, and you hold each sample before anything is ordered.</p></div>
+        <div className="in-b"><div className="in-pic"><Pic name="board" alt="Material board: marble, walnut, travertine, brass, linen and leather" sizes="(max-width:820px) 100vw, 50vw" /></div></div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,14 @@
+3D MODEL CREDITS
+
+Buildings, rooms, landscaping, lighting and renders were made for this website.
+Some furniture and decor inside the renders comes from the Khronos glTF Sample Assets
+library (https://github.com/KhronosGroup/glTF-Sample-Assets). Materials were changed.
+
+Glam Velvet Sofa ............... Eric Chadwick, (c) 2021 Wayfair LLC, CC BY 4.0  https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
+Diffuse Transmission Plant ..... Rico Cilliers (CC0); materials by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0  https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant
+Glass Hurricane Candle Holder .. Eric Chadwick, (c) 2021 Wayfair LLC, CC BY 4.0  https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlassHurricaneCandleHolder
+Sheen Chair .................... CC0        https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
+Glass Vase Flowers ............. CC0        https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlassVaseFlowers
+
+Licence text: https://creativecommons.org/licenses/by/4.0/
+Keep this file on the site while these renders are in use.

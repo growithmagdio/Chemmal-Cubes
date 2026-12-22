@@ -1,0 +1,36 @@
+import { createRoot } from 'react-dom/client'
+import { useEffect } from 'react'
+import '@fontsource/tenor-sans/latin-400.css'
+import '@fontsource-variable/hanken-grotesk/index.css'
+import './styles.css'
+import { ScrollTrigger, goTo, startScroll } from './lib/motion'
+import { NAV, wa } from './lib/site'
+import Nav from './components/Nav'
+import Stage from './sections/Stage'
+import Services from './sections/Services'
+import Estate from './sections/Estate'
+import Rentals from './sections/Rentals'
+import Interiors from './sections/Interiors'
+import Renovation from './sections/Renovation'
+import Projects from './sections/Projects'
+import Why from './sections/Why'
+import Contact from './sections/Contact'
+
+function App() {
+  useEffect(() => {
+    startScroll()
+    document.fonts?.ready.then(() => ScrollTrigger.refresh())
+    const h = location.hash.slice(1)
+    if (h && NAV.some(([, id]) => id === h)) setTimeout(() => goTo(h), 400)
+  }, [])
+  return (
+    <>
+      <a href="#services" className="skip">Skip to content</a>
+      <Nav />
+      <main><Stage /><Services /><Estate /><Rentals /><Interiors /><Renovation /><Projects /><Why /><Contact /></main>
+      <a className="wa" href={wa('Hello Chemmaal Cubes, I would like to know more.')} target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.4A8.4 8.4 0 1 1 8 19.3Z" /></svg><span>WhatsApp</span></a>
+    </>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)
