@@ -2,6 +2,9 @@ import { useEffect, useRef, type ReactNode, type MouseEvent } from 'react'
 import { asset, goTo, gsap, isMobile, reduced } from '../lib/motion'
 import { VIDEO } from '../lib/site'
 
+const FACES = ['M237 133 358 362 195 560 73 337Z', 'M292 85 568 92 695 337 420 328Z', 'M420 391 688 402 518 608 248 599Z']
+/** White by default. The original colours sit on top as separate paths and fade in
+ *  when the surrounding .brand link is hovered or focused (see .brand in styles.css). */
 export const Logo = ({ className = '' }: { className?: string }) => (
   <svg viewBox="60 60 650 570" className={className} aria-hidden="true">
     <defs>
@@ -9,9 +12,8 @@ export const Logo = ({ className = '' }: { className?: string }) => (
       <linearGradient id="lb" x1="300" y1="90" x2="690" y2="330" gradientUnits="userSpaceOnUse"><stop stopColor="#0b5fe3" /><stop offset=".45" stopColor="#383de0" /><stop offset="1" stopColor="#6a18e2" /></linearGradient>
       <linearGradient id="lr" x1="400" y1="390" x2="560" y2="610" gradientUnits="userSpaceOnUse"><stop stopColor="#e84444" /><stop offset="1" stopColor="#bc0a06" /></linearGradient>
     </defs>
-    <path className="f1" fill="url(#ly)" d="M237 133 358 362 195 560 73 337Z" />
-    <path className="f2" fill="url(#lb)" d="M292 85 568 92 695 337 420 328Z" />
-    <path className="f3" fill="url(#lr)" d="M420 391 688 402 518 608 248 599Z" />
+    <g fill="#fff">{FACES.map(d => <path key={d} d={d} />)}</g>
+    <g className="logo-colour">{FACES.map((d, i) => <path key={d} d={d} fill={`url(#${['ly', 'lb', 'lr'][i]})`} />)}</g>
   </svg>
 )
 

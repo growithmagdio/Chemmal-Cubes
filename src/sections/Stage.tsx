@@ -77,12 +77,12 @@ export default function Stage() {
           <h1 className="hero-t"><span className="ln"><span>BUILDING SPACES. </span></span><span className="ln"><span>CREATING EXPERIENCES.</span></span></h1>
           <div className="hero-side">
             <p>From finding your dream property to transforming your living spaces, we create places that inspire.</p>
-            <div className="flex flex-wrap gap-3"><Btn to="projects" solid>Explore Our Projects</Btn><Btn to="services">Discover Our Services</Btn></div>
+            <div className="flex flex-wrap gap-3"><Btn to="services" solid>Explore Our Services</Btn><Btn to="projects">View Projects</Btn></div>
           </div>
         </section>
         <section className="about wrap" aria-label="About Chemmal Cubes">
           <h2><span className="ln"><span>More Than Spaces. </span></span><span className="ln"><span>We Create Possibilities.</span></span></h2>
-          <p>We are a property, interiors and renovation company in Old Pallavaram, Chennai. One team can find the building, shape the rooms inside it and bring an old one back to life, so the idea you start with is the one you move into.</p>
+          <p>We are a real estate, rentals, interiors, renovation and construction company in Old Pallavaram, Chennai. One team can find the property, build it, shape the rooms inside it or bring an old one back to life.</p>
         </section>
         <div className="cue" aria-hidden="true"><i /><span>Scroll to step inside</span></div>
       </div>

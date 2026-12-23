@@ -33,7 +33,7 @@ export default function Nav() {
         <nav aria-label="Main" className="links">
           {NAV.map(([n, id]) => <a key={id} href={'#' + id} onClick={go(id)} aria-current={active === id ? 'true' : undefined}>{n}</a>)}
         </nav>
-        <a href="#enquire" className="nav-cta" onClick={open ? pick('enquire') : go('enquire')}>Start a project</a>
+        <a href="#enquire" className="nav-cta" onClick={open ? pick('enquire') : go('enquire')}>Get a Free Consultation</a>
         <button type="button" className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /></button>
       </header>
       <AnimatePresence>

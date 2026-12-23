@@ -34,7 +34,7 @@ export default function Estate() {
         <div className="wrap es-copy">
           <Head lines={['Property worth', 'coming home to']} />
           <div className="es-stack">
-            {ESTATE.map(e => <div className="es-txt" key={e.name}><h3>{e.name}</h3><p>{e.text}</p><Btn onClick={() => enquire({ need: 'Buy a property', kind: e.topic })}>Ask about {e.name.toLowerCase()}</Btn></div>)}
+            {ESTATE.map(e => <div className="es-txt" key={e.name}><h3>{e.name}</h3><p>{e.text}</p><Btn onClick={() => enquire({ need: 'Buy a property', kind: e.topic })}>Get a Free Consultation</Btn></div>)}
           </div>
           <div className="es-ticks" aria-hidden="true">{ESTATE.map((e, i) => <i key={e.img} className={i === on ? 'on' : ''} />)}</div>
         </div>

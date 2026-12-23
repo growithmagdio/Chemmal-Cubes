@@ -11,7 +11,7 @@ let push: ((p: Prefill) => void) | null = null
 /** Any button on the page can open the enquiry form with fields already chosen. */
 export function enquire(p: Prefill) { push?.(p); goTo('enquire') }
 
-const NEEDS = ['Buy a property', 'Sell my property', 'Rent a home', 'Let out my property', 'Interior design', 'Renovate a home', 'Renovate a commercial space']
+const NEEDS = ['Buy a property', 'Sell my property', 'Rent a home', 'Let out my property', 'Interior design', 'Renovate a home', 'Renovate a commercial space', 'Build a home', 'Build a commercial building', 'Structural works']
 const KINDS = ['Residential villa', 'Apartment', 'Commercial property', 'Office or shop', 'Whole home', 'One room', 'Plot of land']
 const BUDGET = ['Not sure yet', 'Rent: under ₹25,000 a month', 'Rent: ₹25,000 or more a month', 'Under ₹25 lakh', '₹25 lakh to ₹75 lakh', '₹75 lakh to ₹1.5 crore', 'Above ₹1.5 crore']
 const blank = { name: '', phone: '', email: '', need: NEEDS[0], kind: KINDS[0], area: '', budget: BUDGET[0], note: '' }
@@ -70,7 +70,7 @@ export default function Contact() {
     <section id="contact" data-land={isMobile ? 1 : 1.5} ref={root} className="contact">
       <div className="ct-run"><div className="ct-pin">
         <canvas ref={cv} className="fill h-full w-full" aria-hidden="true" /><div className="ct-shade fill" />
-        <div className="wrap ct-title"><h2><span className="ln"><span>LET'S BUILD SOMETHING </span></span><span className="ln"><span>EXTRAORDINARY.</span></span></h2><div className="ct-cta"><Btn to="enquire" solid>Start Your Project</Btn></div></div>
+        <div className="wrap ct-title"><h2><span className="ln"><span>LET'S BUILD SOMETHING </span></span><span className="ln"><span>EXTRAORDINARY.</span></span></h2><div className="ct-cta"><Btn to="enquire" solid>Discuss Your Project</Btn></div></div>
       </div></div>
       <div id="enquire" className="wrap ct-grid">
         <div className="ct-side">

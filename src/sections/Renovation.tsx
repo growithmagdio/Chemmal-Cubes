@@ -1,7 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap, reduced } from '../lib/motion'
 import { useScene } from '../lib/hooks'
+import { RENOVATIONS } from '../lib/site'
+import { asset } from '../lib/motion'
 import { Btn, Pic } from '../components/ui'
+import Compare from '../components/Compare'
 import { enquire } from './Contact'
 
 /* Same room, same camera. Scroll sweeps the new room across the old one;
@@ -12,16 +15,18 @@ export default function Renovation() {
   const ref = useScene(() => {
     put(0)
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.rn-run', start: 'top top', end: 'bottom bottom', scrub: .5 } })
-      .to('.rn-l1', { autoAlpha: .28, duration: .4 }, .9)
       .to(v.current, { x: 100, duration: 2.2, onUpdate: () => put(v.current.x) }, .4)
-      .fromTo('.rn-l2', { autoAlpha: .28 }, { autoAlpha: 1, duration: .4 }, .9)
-      .to('.rn-l2', { autoAlpha: .28, duration: .4 }, 1.9)
-      .fromTo('.rn-l3', { autoAlpha: .28 }, { autoAlpha: 1, duration: .4 }, 1.9)
-      .to('.rn-l1,.rn-l2', { autoAlpha: 1, duration: .3 }, 2.6)
-      .fromTo('.rn-more', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .4 }, 2.5)
+      .fromTo('.rn-more', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .4 }, 1.5)
       .fromTo('.rn-img img', { scale: 1.08 }, { scale: 1, duration: 3 }, 0)
       .to({}, { duration: .5 })
   })
+  const [k, setK] = useState(0), cur = RENOVATIONS[k], more = useRef<HTMLDivElement>(null)
+  // fetch the other pairs once this block is close, so switching is instant
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); setTimeout(() => RENOVATIONS.slice(1).forEach(r => [r.a, r.b].forEach(n => { new Image().src = asset(`img/${n}${innerWidth * devicePixelRatio > 900 ? '' : '-s'}.webp`) })), 900) })
+    io.observe(more.current!)
+    return () => io.disconnect()
+  }, [])
   return (
     <section id="renovation" ref={ref} className="renovation">
       <div className="rn-run">
@@ -32,9 +37,17 @@ export default function Renovation() {
           <div className="rn-shade fill" />
           <input ref={range} type="range" min="0" max="100" defaultValue={reduced ? 50 : 0} className="rn-range" aria-label="Compare before and after" onChange={e => put(+e.target.value)} />
           <div className="wrap rn-copy">
-            <h2><span className="rn-l1">Reimagine. </span><span className="rn-l2">Renovate. </span><span className="rn-l3">Rediscover.</span></h2>
-            <div className="rn-more"><p>The walls stay. Everything they hold changes. We handle homes, shops and offices, from stripping out to the last light fitting.</p><div className="flex flex-wrap gap-3"><Btn solid onClick={() => enquire({ need: 'Renovate a home', kind: 'Whole home' })}>Renovate my home</Btn><Btn onClick={() => enquire({ need: 'Renovate a commercial space', kind: 'Office or shop' })}>Renovate a workspace</Btn></div></div>
+            <h2>Give Your Space a New Beginning.</h2>
+            <div className="rn-more"><p>From refreshing individual rooms to complete property transformations, we bring new life to existing spaces through thoughtful renovation and expert execution.</p><Btn solid onClick={() => enquire({ need: 'Renovate a home', kind: 'Whole home' })}>Discuss Your Project</Btn></div>
           </div>
+        </div>
+      </div>
+      <div ref={more} className="wrap rn-types">
+        <div className="rn-cmp"><Compare key={cur.a} a={cur.a} b={cur.b} name={cur.name} /></div>
+        <div className="rn-side">
+          <ul>{RENOVATIONS.map((r, i) => <li key={r.name}><button type="button" aria-pressed={i === k} onClick={() => setK(i)}>{r.name}</button></li>)}</ul>
+          <p>{cur.text}</p>
+          <Btn onClick={() => enquire({ need: cur.need, kind: cur.kind, note: `I am interested in ${cur.name.toLowerCase()}. ` })}>Get a Free Consultation</Btn>
         </div>
       </div>
     </section>
